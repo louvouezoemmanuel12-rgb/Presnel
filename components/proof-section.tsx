@@ -1,3 +1,4 @@
+import Image from "next/image"
 import { Star, Quote } from "lucide-react"
 import { AnimateIn } from "@/components/animate-in"
 
@@ -8,6 +9,7 @@ const testimonials = [
     comment:
       "J'ai trouve un plombier en moins de 5 minutes, fiable et proche de chez moi !",
     rating: 5,
+    avatar: "/images/avatar-lucas.jpg",
   },
   {
     name: "Marie",
@@ -15,6 +17,7 @@ const testimonials = [
     comment:
       "ProxiMatch m'a fait gagner un temps fou pour trouver un coiffeur de qualite.",
     rating: 5,
+    avatar: "/images/avatar-marie.jpg",
   },
 ]
 
@@ -64,11 +67,20 @@ export function ProofSection() {
                   {`"${t.comment}"`}
                 </p>
                 <div className="mt-5 flex items-center justify-between">
-                  <div>
-                    <p className="text-sm font-semibold text-foreground">
-                      {t.name}
-                    </p>
-                    <p className="text-xs text-muted-foreground">{t.detail}</p>
+                  <div className="flex items-center gap-3">
+                    <Image
+                      src={t.avatar}
+                      alt={`Photo de ${t.name}`}
+                      width={40}
+                      height={40}
+                      className="h-10 w-10 rounded-full object-cover border-2 border-border"
+                    />
+                    <div>
+                      <p className="text-sm font-semibold text-foreground">
+                        {t.name}
+                      </p>
+                      <p className="text-xs text-muted-foreground">{t.detail}</p>
+                    </div>
                   </div>
                   <div className="flex gap-0.5">
                     {Array.from({ length: t.rating }).map((_, j) => (

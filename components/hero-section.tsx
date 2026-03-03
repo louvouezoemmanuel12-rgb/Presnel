@@ -76,13 +76,20 @@ export function HeroSection() {
 
           <div className="mt-7 flex items-center gap-3">
             <div className="flex -space-x-2.5">
-              {["L", "M", "S", "A"].map((letter, i) => (
-                <div
+              {[
+                { src: "/images/user-1.jpg", alt: "Utilisatrice 1" },
+                { src: "/images/user-2.jpg", alt: "Utilisateur 2" },
+                { src: "/images/user-3.jpg", alt: "Utilisatrice 3" },
+                { src: "/images/user-4.jpg", alt: "Utilisateur 4" },
+              ].map((user, i) => (
+                <Image
                   key={i}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-background bg-secondary text-xs font-semibold text-muted-foreground"
-                >
-                  {letter}
-                </div>
+                  src={user.src}
+                  alt={user.alt}
+                  width={32}
+                  height={32}
+                  className="h-8 w-8 rounded-full border-2 border-background object-cover"
+                />
               ))}
             </div>
             <span className="text-sm text-muted-foreground">
@@ -106,7 +113,8 @@ export function HeroSection() {
               alt="Application ProxiMatch montrant un prestataire recommande avec distance, note et avis"
               width={480}
               height={540}
-              className="object-cover w-full h-auto"
+              className="object-cover"
+              style={{ width: "100%", height: "auto" }}
               priority
             />
           </div>

@@ -11,22 +11,24 @@ export const metadata: Metadata = {
   description:
     'Avec ProxiMatch, finis les heures passées à chercher un prestataire local. Notre IA analyse votre besoin, votre localisation et les avis fiables pour vous recommander le service idéal.',
   generator: 'v0.app',
+  openGraph: {
+    title: 'ProxiMatch - Le service local qui vous trouve le meilleur, en un instant.',
+    description:
+      'Notre IA analyse votre besoin, votre localisation et les avis fiables pour vous recommander le service ideal.',
+    images: [{ url: '/images/og-image.jpg', width: 1200, height: 630 }],
+    type: 'website',
+    locale: 'fr_FR',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'ProxiMatch - Trouvez le meilleur service local',
+    description:
+      'Notre IA analyse votre besoin, votre localisation et les avis fiables pour vous recommander le service ideal.',
+    images: ['/images/og-image.jpg'],
+  },
   icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
+    icon: '/images/favicon.jpg',
+    apple: '/images/favicon.jpg',
   },
 }
 

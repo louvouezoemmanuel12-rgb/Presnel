@@ -1,3 +1,4 @@
+import Image from "next/image"
 import { ArrowRight } from "lucide-react"
 import { AnimateIn } from "@/components/animate-in"
 
@@ -35,9 +36,22 @@ export function SolutionSection() {
           </p>
         </AnimateIn>
 
+        {/* Visual illustration */}
+        <AnimateIn className="mx-auto mt-10 max-w-2xl" delay={100}>
+          <div className="overflow-hidden rounded-2xl border border-border shadow-lg">
+            <Image
+              src="/images/solution-visual.jpg"
+              alt="Illustration du processus ProxiMatch : decrire, analyser, recevoir le resultat"
+              width={800}
+              height={400}
+              className="w-full h-auto object-cover"
+            />
+          </div>
+        </AnimateIn>
+
         <div className="mx-auto mt-14 grid max-w-4xl gap-8 md:grid-cols-3">
           {steps.map((step, i) => (
-            <AnimateIn key={i} delay={i * 150} className="relative">
+            <AnimateIn key={i} delay={200 + i * 150} className="relative">
               <div className="flex flex-col items-center text-center">
                 {/* Connector line for desktop */}
                 {i < steps.length - 1 && (
