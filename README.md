@@ -1,2 +1,0 @@
-# Presnel
-Étudiant
